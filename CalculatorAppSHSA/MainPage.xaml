@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalculatorAppSHSA.MainPage"
+             BackgroundColor="#F0F2F5"
+             Title="Калькулятор">
+
+    <ContentPage.Resources>
+
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+            <Setter Property="TextColor" Value="#20252B"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="MinimumHeightRequest" Value="48"/>
+        </Style>
+
+        <Style x:Key="OperationButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#DFE6EF"/>
+            <Setter Property="TextColor" Value="#20252B"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+
+        <Style x:Key="MemoryButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E9EDF2"/>
+            <Setter Property="TextColor" Value="#20252B"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CornerRadius" Value="5"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid Padding="20"
+          ColumnDefinitions="3*,2*"
+          ColumnSpacing="20">
+
+        <!-- Основная часть калькулятора -->
+
+        <VerticalStackLayout Grid.Column="0" Spacing="8">
+
+            <Label Text="Обычный калькулятор"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#20252B"/>
+
+            <!-- Строка вычисления -->
+
+            <Label x:Name="ExpressionLabel"
+                   Text=""
+                   FontSize="17"
+                   TextColor="#697586"
+                   HorizontalTextAlignment="End"
+                   HeightRequest="30"/>
+
+            <!-- Дисплей -->
+
+            <Border BackgroundColor="White"
+                    Stroke="#D5DBE3"
+                    Padding="15">
+
+                <Label x:Name="ResultLabel"
+                       Text="0"
+                       FontSize="42"
+                       TextColor="#20252B"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="TailTruncation"/>
+
+            </Border>
+
+            <!-- Кнопки памяти -->
+
+            <Grid ColumnDefinitions="*,*,*,*,*"
+                  ColumnSpacing="5">
+
+                <Button Grid.Column="0" Text="MC"
+                        Style="{StaticResource MemoryButtonStyle}"
+                        Clicked="MemoryClear"/>
+
+                <Button Grid.Column="1" Text="MR"
+                        Style="{StaticResource MemoryButtonStyle}"
+                        Clicked="MemoryRead"/>
+
+                <Button Grid.Column="2" Text="M+"
+                        Style="{StaticResource MemoryButtonStyle}"
+                        Clicked="MemoryPlus"/>
+
+                <Button Grid.Column="3" Text="M-"
+                        Style="{StaticResource MemoryButtonStyle}"
+                        Clicked="MemoryMinus"/>
+
+                <Button Grid.Column="4" Text="MS"
+                        Style="{StaticResource MemoryButtonStyle}"
+                        Clicked="MemorySave"/>
+
+            </Grid>
+
+            <!-- Основная клавиатура -->
+
+            <Grid ColumnDefinitions="*,*,*,*"
+                  RowDefinitions="56,56,56,56,56,56"
+                  RowSpacing="6"
+                  ColumnSpacing="6">
+
+                <!-- Первый ряд -->
+
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="%"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="PercentClicked"/>
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="CE"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="ClearEntry"/>
+
+                <Button Grid.Row="0" Grid.Column="2"
+                        Text="C"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="ClearAll"/>
+
+                <Button Grid.Row="0" Grid.Column="3"
+                        Text="⌫"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="DeleteLast"/>
+
+                <!-- Второй ряд -->
+
+                <Button Grid.Row="1" Grid.Column="0"
+                        Text="1/x"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="SpecialOperation"/>
+
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="x²"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="SpecialOperation"/>
+
+                <Button Grid.Row="1" Grid.Column="2"
+                        Text="√x"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="SpecialOperation"/>
+
+                <Button Grid.Row="1" Grid.Column="3"
+                        Text="÷"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="OperatorClicked"/>
+
+                <!-- Третий ряд -->
+
+                <Button Grid.Row="2" Grid.Column="0"
+                        Text="7" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="2" Grid.Column="1"
+                        Text="8" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="2" Grid.Column="2"
+                        Text="9" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="2" Grid.Column="3"
+                        Text="×"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="OperatorClicked"/>
+
+                <!-- Четвёртый ряд -->
+
+                <Button Grid.Row="3" Grid.Column="0"
+                        Text="4" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="3" Grid.Column="1"
+                        Text="5" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="3" Grid.Column="2"
+                        Text="6" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="3" Grid.Column="3"
+                        Text="−"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="OperatorClicked"/>
+
+                <!-- Пятый ряд -->
+
+                <Button Grid.Row="4" Grid.Column="0"
+                        Text="1" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="4" Grid.Column="1"
+                        Text="2" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="4" Grid.Column="2"
+                        Text="3" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="4" Grid.Column="3"
+                        Text="+"
+                        Style="{StaticResource OperationButton}"
+                        Clicked="OperatorClicked"/>
+
+                <!-- Шестой ряд -->
+
+                <Button Grid.Row="5" Grid.Column="0"
+                        Text="±" Clicked="ChangeSign"/>
+
+                <Button Grid.Row="5" Grid.Column="1"
+                        Text="0" Clicked="NumberClicked"/>
+
+                <Button Grid.Row="5" Grid.Column="2"
+                        Text="," Clicked="DecimalClicked"/>
+
+                <Button Grid.Row="5" Grid.Column="3"
+                        Text="="
+                        BackgroundColor="#3569A8"
+                        TextColor="White"
+                        Clicked="EqualsClicked"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- Панель истории и памяти -->
+
+        <Grid Grid.Column="1"
+              RowDefinitions="Auto,*,Auto"
+              RowSpacing="10">
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="5">
+
+                <Button x:Name="HistoryTab"
+                        Text="История"
+                        Grid.Column="0"
+                        BackgroundColor="#CCDDF1"
+                        FontSize="16"
+                        Clicked="OpenHistory"/>
+
+                <Button x:Name="MemoryTab"
+                        Text="Память"
+                        Grid.Column="1"
+                        BackgroundColor="#E9EDF2"
+                        FontSize="16"
+                        Clicked="OpenMemory"/>
+
+            </Grid>
+
+            <ScrollView Grid.Row="1">
+
+                <VerticalStackLayout x:Name="RecordsPanel"
+                                     Spacing="8"/>
+
+            </ScrollView>
+
+            <Button Grid.Row="2"
+                    Text="Очистить список"
+                    FontSize="14"
+                    BackgroundColor="#DFE6EF"
+                    Clicked="ClearRecords"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
